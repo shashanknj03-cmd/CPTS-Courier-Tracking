@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ department_name }}{% endblock %}
+{% block content %}
+<div class="bar"><h1>{{ department_name }}</h1>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search this department" aria-label="Search"><button class="btn">Search</button></form></div>
+<div class="card">{% include "courier/_parcel_table.html" %}</div>
+{% endblock %}

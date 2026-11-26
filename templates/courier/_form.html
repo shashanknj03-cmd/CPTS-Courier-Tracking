@@ -1,0 +1,4 @@
+<div class="fields">
+{% for f in form %}<div{% if f.field.widget.input_type == "textarea" %}{% endif %}>
+<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}
+</div>

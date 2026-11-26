@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Staff login{% endblock %}
+{% block content %}
+<div class="card login"><h1>Staff login</h1>
+<form method="post">{% csrf_token %}
+<div class="fields" style="grid-template-columns:1fr">{{ form.as_div }}</div>
+{% if form.errors %}<p class="errorlist">Wrong username or password. Try again.</p>{% endif %}
+<p><button class="btn">Log in</button></p></form></div>
+{% endblock %}

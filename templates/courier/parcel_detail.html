@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}{{ parcel.tracking_number }}{% endblock %}
+{% block content %}
+<div class="bar"><h1>{{ parcel.tracking_number }}</h1>
+<a class="btn alt" href="{% url 'parcel_update' parcel.pk %}">Edit details</a></div>
+<div class="card">{% include "courier/_timeline.html" %}</div>
+<div class="two">
+<div class="card"><h2>Parcel</h2><dl>
+<dt>Sender</dt><dd>{{ parcel.sender_name }}, {{ parcel.sender_phone }}<br>{{ parcel.sender_address }}</dd>
+<dt>Receiver</dt><dd>{{ parcel.receiver_name }}, {{ parcel.receiver_phone }}<br>{{ parcel.receiver_address }}</dd>
+<dt>Route</dt><dd>{{ parcel.origin_city }} to {{ parcel.destination_city }}</dd>
+<dt>Contents</dt><dd>{{ parcel.parcel_description }} ({{ parcel.weight_kg }} kg)</dd>
+<dt>Service</dt><dd>{{ parcel.service_type }}</dd>
+<dt>Expected</dt><dd>{{ parcel.expected_delivery|default:"Not set" }}</dd></dl></div>
+<div class="card"><h2>Update this parcel</h2>
+<p><a class="btn alt" href="{% url 'stage_update' parcel.pk %}?department=sorting-hub">Sorting hub</a>
+<a class="btn alt" href="{% url 'stage_update' parcel.pk %}?department=line-haul-transit">Line haul transit</a>
+<a class="btn alt" href="{% url 'stage_update' parcel.pk %}?department=delivery">Delivery</a></p>
+{% if parcel.booking_record %}<p class="muted">Booked at counter {{ parcel.booking_record.counter_code }}, paid {{ parcel.booking_record.amount_paid }} by {{ parcel.booking_record.payment_mode }}.</p>{% endif %}</div></div>
+<div class="card"><h2>History</h2><div class="scroll"><table>
+<tr><th>When</th><th>Status</th><th>Location</th><th>Note</th><th>By</th></tr>
+{% for e in parcel.events.all %}<tr><td>{{ e.created_at|date:"d M Y, H:i" }}</td><td>{{ e.status }}</td><td>{{ e.location }}</td><td>{{ e.description }}</td><td>{{ e.updated_by|default:"" }}</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

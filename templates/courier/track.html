@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Track a parcel{% endblock %}
+{% block content %}
+<div class="hero"><h1>Track your parcel</h1>
+<form class="search" method="get" style="margin:auto"><input name="tracking_number" value="{{ tracking_number }}" placeholder="Enter tracking number, e.g. CPT123456789" aria-label="Tracking number"><button class="btn">Track</button></form></div>
+{% if parcel %}
+<div class="card"><h2>{{ parcel.tracking_number }}: {{ parcel.origin_city }} to {{ parcel.destination_city }}</h2>
+{% include "courier/_timeline.html" %}
+{% if parcel.expected_delivery %}<p class="muted">Expected delivery: {{ parcel.expected_delivery }}</p>{% endif %}</div>
+<div class="card"><h2>Updates</h2><div class="scroll"><table>
+{% for e in parcel.events.all %}<tr><td>{{ e.created_at|date:"d M Y, H:i" }}</td><td>{{ e.status }}</td><td>{{ e.location }}</td></tr>{% endfor %}
+</table></div></div>
+{% elif tracking_number %}<div class="card"><p>No parcel found for <b>{{ tracking_number }}</b>. Check the number and try again.</p></div>{% endif %}
+{% endblock %}

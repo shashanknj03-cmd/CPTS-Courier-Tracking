@@ -1,0 +1,8 @@
+{% if parcels %}<div class="scroll"><table>
+<tr><th>Tracking no.</th><th>Sender</th><th>Receiver</th><th>Route</th><th>Status</th></tr>
+{% for p in parcels %}<tr>
+<td><a href="{% url 'parcel_detail' p.pk %}">{{ p.tracking_number }}</a></td>
+<td>{{ p.sender_name }}</td><td>{{ p.receiver_name }}</td>
+<td>{{ p.origin_city }} to {{ p.destination_city }}</td>
+<td><span class="pill {{ p.status|slugify }}">{{ p.status }}</span></td></tr>{% endfor %}
+</table></div>{% else %}<p class="muted">No parcels found.</p>{% endif %}

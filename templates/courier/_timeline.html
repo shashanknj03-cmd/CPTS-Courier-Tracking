@@ -1,0 +1,8 @@
+<ol class="steps" aria-label="Parcel progress">
+{% with i=parcel.stage_index %}
+<li class="{% if i > 0 %}done{% endif %}{% if i == 0 %}now done{% endif %}">Booked</li>
+<li class="{% if i > 1 %}done{% elif i == 1 %}now done{% endif %}">Sorting hub</li>
+<li class="{% if i > 2 %}done{% elif i == 2 %}now done{% endif %}">In transit</li>
+<li class="{% if i > 3 %}done{% elif i == 3 %}now done{% endif %}{% if parcel.status == 'Delivery Failed' %} fail{% endif %}">Delivery</li>
+{% endwith %}</ol>
+<p><span class="pill {{ parcel.status|slugify }}">{{ parcel.status }}</span></p>
