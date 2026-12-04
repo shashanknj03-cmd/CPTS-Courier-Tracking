@@ -4,17 +4,44 @@
 <title>{% block title %}CPTS Courier{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head><body>
-<header class="top"><div class="in">
-<a class="brand" href="{% url 'track_parcel' %}">CPTS Courier</a>
-<a href="{% url 'track_parcel' %}">Track a parcel</a>
 {% if user.is_authenticated %}
-<a href="{% url 'dashboard' %}">Dashboard</a>
-{% for slug, name in departments %}<a href="{% url 'department' slug %}">{{ name }}</a>{% endfor %}
-<a href="{% url 'parcel_create' %}">Book parcel</a>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Log out ({{ user.username }})</button></form>
-{% else %}<a href="{% url 'login' %}">Staff login</a>{% endif %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="side-brand" href="{% url 'dashboard' %}">
+      <span class="brand-mark">C</span>
+      <span class="brand-copy"><strong>CPTS</strong><small>PARCEL OPERATIONS</small></span>
+    </a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Overview</a>
+      <div class="nav-label">Departments</div>
+      {% for slug, name in departments %}
+        <a class="nav-link {% if department == slug %}active{% endif %}" href="{% url 'department' slug %}">{{ name }}</a>
+      {% endfor %}
+      <div class="nav-label">Tools</div>
+      <a class="nav-link" href="{% url 'track_parcel' %}">Track a parcel</a>
+      <a class="nav-link" href="/admin/">Administration</a>
+    </nav>
+    <div class="side-user">
+      <span>{{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="side-logout">Sign out ↗</button></form>
+    </div>
+  </aside>
+  <div class="main-area">
+    <main>
+      {% for m in messages %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+<header class="public-top"><div class="public-in">
+  <a class="public-brand" href="{% url 'track_parcel' %}"><span class="brand-mark">C</span><span><strong>CPTS</strong><small>PARCEL OPERATIONS</small></span></a>
+  <a href="{% url 'track_parcel' %}">Track a parcel</a>
+  <a href="{% url 'login' %}">Staff login</a>
 </div></header>
-<main>
-{% for m in messages %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
-{% block content %}{% endblock %}
-</main></body></html>
+<main class="public-main">
+  {% for m in messages %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% endif %}
+</body></html>
