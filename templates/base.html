@@ -3,45 +3,31 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}CPTS Courier{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head><body>
+</head>
+<body class="{% if user.is_authenticated %}with-side{% endif %}">
 {% if user.is_authenticated %}
-<div class="app-shell">
-  <aside class="sidebar">
-    <a class="side-brand" href="{% url 'dashboard' %}">
-      <span class="brand-mark">C</span>
-      <span class="brand-copy"><strong>CPTS</strong><small>PARCEL OPERATIONS</small></span>
-    </a>
-    <nav class="side-nav" aria-label="Main navigation">
-      <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Overview</a>
-      <div class="nav-label">Departments</div>
-      {% for slug, name in departments %}
-        <a class="nav-link {% if department == slug %}active{% endif %}" href="{% url 'department' slug %}">{{ name }}</a>
-      {% endfor %}
-      <div class="nav-label">Tools</div>
-      <a class="nav-link" href="{% url 'track_parcel' %}">Track a parcel</a>
-      <a class="nav-link" href="/admin/">Administration</a>
-    </nav>
-    <div class="side-user">
-      <span>{{ user.username }}</span>
-      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="side-logout">Sign out ↗</button></form>
-    </div>
-  </aside>
-  <div class="main-area">
-    <main>
-      {% for m in messages %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
-      {% block content %}{% endblock %}
-    </main>
+<aside class="side">
+  <a class="logo" href="{% url 'dashboard' %}"><i>C</i><span>CPTS</span></a>
+  <nav aria-label="Main">
+    <a href="{% url 'dashboard' %}">Overview</a>
+    <a href="{% url 'parcel_create' %}">Book parcel</a>
+    {% for slug, name in departments %}<a href="{% url 'department' slug %}">{{ name }}</a>{% endfor %}
+    <a href="{% url 'track_parcel' %}">Track a parcel</a>
+  </nav>
+  <div class="who">
+    <div>{{ user.username }}</div>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Sign out</button></form>
   </div>
-</div>
+</aside>
 {% else %}
-<header class="public-top"><div class="public-in">
-  <a class="public-brand" href="{% url 'track_parcel' %}"><span class="brand-mark">C</span><span><strong>CPTS</strong><small>PARCEL OPERATIONS</small></span></a>
+<header class="top"><div class="in">
+  <a class="brand" href="{% url 'track_parcel' %}">CPTS Courier</a>
   <a href="{% url 'track_parcel' %}">Track a parcel</a>
   <a href="{% url 'login' %}">Staff login</a>
 </div></header>
-<main class="public-main">
-  {% for m in messages %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
-  {% block content %}{% endblock %}
-</main>
 {% endif %}
+<main>
+{% for m in messages %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
 </body></html>
